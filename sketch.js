@@ -7,12 +7,12 @@ function setup() {
   cam = createCapture(VIDEO);
   cam.size(width / scale, height / scale);
   cam.hide();
-  pixelDensity(1);
+  pixelDensity(2);
   rectMode(CENTER);
 }
 
 function draw() {
-  background(120);
+  background(255, 192, 203);
 
   cam.loadPixels();
 
@@ -28,8 +28,8 @@ function draw() {
 
       let bright = (r + g + b) / 8;
 
-      fill(random(255), random(255), random(255));
-      circle(x * scale, y * scale, scale * (bright / 85));
+      fill((r + g + b) / 3);
+      circle(x * scale, y * scale, scale * (bright / 85) * 1.2);
 
       index += 4;
     }
